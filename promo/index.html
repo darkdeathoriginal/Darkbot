@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Darkbot film</title>
+<style>
+@font-face{font-family:Archivo;src:url(node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2);font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Mono;src:url(node_modules/@fontsource-variable/martian-mono/files/martian-mono-latin-standard-normal.woff2);font-weight:100 800;font-stretch:75% 112.5%}
+@font-face{font-family:Caps;src:url(node_modules/@fontsource-variable/noto-sans/files/noto-sans-latin-ext-wght-normal.woff2);font-weight:100 900;unicode-range:U+100-2FF,U+1D00-1DBF}
+@font-face{font-family:Caps;src:url(node_modules/@fontsource-variable/noto-sans/files/noto-sans-latin-wght-normal.woff2);font-weight:100 900;unicode-range:U+0-FF}
+@font-face{font-family:MathAlpha;src:url(node_modules/@fontsource/noto-sans-math/files/noto-sans-math-math-400-normal.woff2)}
+@font-face{font-family:Dela;src:url(node_modules/@fontsource/dela-gothic-one/files/dela-gothic-one-japanese-400-normal.woff2)}
+
+:root{--ink:#0d0f14;--sun:#ffce1f;--sky:#1a8fe3;--fog:#eceff2;--coal:#1c2029}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--ink)}
+#stage{position:absolute;inset:0;overflow:hidden;font-family:Archivo,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+.scene{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.abs{position:absolute}
+.mono{font-family:Mono,monospace;font-stretch:87.5%;letter-spacing:-.03em}
+.ch{display:inline-block;white-space:pre}
+/* hole left in a line of type for the travelling dot */
+.hole{display:inline-block;width:.21em;height:.21em;border-radius:50%}
+.bub{position:absolute;border-radius:44px;padding:30px 46px;white-space:nowrap}
+.cmd{position:absolute;left:140px;top:104px;font-size:76px;font-weight:600;white-space:nowrap;line-height:1.2}
+.cmd .hole{width:.24em;height:.24em;margin:0 .13em 0 .1em}
+#over{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible}
+canvas{position:absolute;left:0;top:0}
+
+/* A */
+#line{left:0;top:470px;font-size:124px;font-weight:700;font-stretch:108%;letter-spacing:-.025em;line-height:1.15;white-space:nowrap}
+/* B */
+#b1{right:140px;top:120px;font-size:84px;font-weight:600;transform-origin:50% 50%;padding:30px 54px 34px}
+#b1 .hole{width:.24em;height:.24em;margin:0 .13em 0 .04em}
+#b1bg{position:absolute;inset:0;background:var(--sky);border-radius:48px;border-bottom-right-radius:14px}
+#b2{right:140px;top:316px;background:var(--sky);font:600 72px/1.25 Caps,'DejaVu Sans';border-radius:48px;border-top-right-radius:14px;padding:30px 54px;display:grid}
+#b2{height:150px}
+#b2>*{position:absolute;right:54px;top:30px}
+#ms{left:132px;top:470px;font-size:440px;font-weight:800;font-stretch:88%;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+#ms small{font-size:150px;font-stretch:100%;letter-spacing:-.03em;margin-left:.15em}
+.end{position:absolute;top:968px;font-size:44px;font-weight:600}
+/* C */
+.word{position:absolute;display:flex;align-items:flex-end;font-weight:900;line-height:.74;white-space:nowrap;color:var(--ink)}
+.word .m{overflow:hidden;display:block;padding:.03em .012em .0em;height:.76em}
+.word .m>span{display:block}
+.word .o{display:block;width:.73em;height:.73em;margin:0 .03em;border-radius:50%;flex:none}
+/* D */
+.side h2{position:absolute;top:640px;width:960px;text-align:center;font-size:150px;font-weight:800;font-stretch:104%;letter-spacing:-.035em;line-height:1}
+.side p{position:absolute;top:830px;width:960px;text-align:center;font-size:46px;font-weight:600}
+/* E */
+#list{left:140px;top:262px;background:var(--sky);font-size:58px;font-weight:500;line-height:1.55;padding:42px 60px 46px;width:1010px;border-top-left-radius:14px}
+#list b{font-weight:800}
+#list .row{position:relative;padding:0 26px;margin:0 -26px;border-radius:22px;display:flex;justify-content:space-between}
+#list .row span,#list .row b{position:relative}
+#list .row i{position:absolute;inset:0;background:var(--sun);border-radius:22px;transform-origin:0 50%}
+#four{right:140px;top:560px;background:var(--coal);font-size:220px;font-weight:800;line-height:1;padding:44px 96px 54px;border-radius:80px;border-bottom-right-radius:20px}
+.blab{position:absolute;left:160px;font-size:64px;font-weight:700;white-space:nowrap}
+#film{left:360px;top:188px;width:1200px;height:704px;border-radius:48px;overflow:hidden;background:#fff}
+#film svg{position:absolute;inset:0;width:100%;height:100%}
+/* F */
+.page{position:absolute;left:0;top:0;width:470px;height:660px;background:#fff;box-shadow:0 0 0 5px var(--ink)}
+.page svg{display:block;width:100%;height:100%}
+#pdf{left:1010px;top:330px}
+#pdf .n{font-size:104px;font-weight:800;letter-spacing:-.03em;line-height:1.05;white-space:nowrap}
+#pdf .s{font-size:50px;margin-top:22px;font-weight:600}
+/* G */
+.tile{box-shadow:0 0 0 9px var(--sky);position:absolute;width:270px;height:270px;border-radius:44px;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:210px;font-weight:800;line-height:1}
+.tile span{transform:translateY(-.04em)}
+#guess,#win{position:absolute;width:1920px;text-align:center;font-weight:800;letter-spacing:-.03em;line-height:1}
+#guess{top:262px;font-size:92px}
+#win{top:880px;font-size:140px;font-stretch:112%}
+/* H, I */
+#wall{left:140px;top:250px;width:1640px;height:740px;transform-origin:0 0}
+.cell{position:absolute;width:312px;height:170px;border-radius:30px;background:var(--coal);display:grid;place-items:center;font-size:54px}
+.cell span{white-space:nowrap}
+#count{right:140px;top:92px;font-size:76px;font-weight:800;letter-spacing:-.03em;line-height:1.25}
+#gist{left:1060px;top:262px;width:720px;background:#fff;color:var(--ink);border-radius:36px;padding:44px 48px;font-size:33px;font-weight:500;line-height:1.62;white-space:pre;transform-origin:50% 50%}
+#gist b{color:#0b6fb8;font-weight:700}
+#say{left:1060px;top:720px;font-size:84px;font-weight:800;letter-spacing:-.03em;line-height:1.08}
+/* J, K */
+#qtxt{left:140px;top:210px;color:var(--ink)}
+#qtxt h2{font-size:196px;font-weight:900;font-stretch:96%;letter-spacing:-.045em;line-height:.93}
+#stat{position:absolute;left:140px;top:836px;color:var(--ink);font-size:40px;font-weight:600;display:grid;line-height:1.4}
+#stat>*{grid-area:1/1}
+#term{left:140px;top:170px;width:850px;height:730px;background:var(--ink);border-radius:52px;padding:70px 68px;font-size:50px;font-weight:600;line-height:1.95;overflow:hidden;white-space:nowrap;transform-origin:0 0}
+#term em{font-style:normal;color:var(--sun)}
+#url{left:140px;top:742px;color:var(--ink);letter-spacing:-.025em;white-space:nowrap}
+#url .a{font-size:84px;font-weight:800;line-height:1.3}
+#url .b{font-size:58px;font-weight:600;line-height:1.4}
+</style>
+<body>
+<div id="stage">
+  <div class="scene" id="A"><div class="abs" id="line"></div></div>
+  <div class="scene" id="B">
+    <div class="end" style="left:140px" id="endT">Telegram</div>
+    <div class="end" style="right:140px" id="endY">You</div>
+    <div class="abs" id="ms"><span id="msn">0</span><small>ms</small></div>
+    <div class="bub" id="b2"><span id="b2a">❮ ᴛᴇsᴛɪɴɢ ᴘɪɴɢ ❯</span><span id="b2b">ʟᴀᴛᴇɴᴄʏ: 42 ᴍs</span></div>
+    <div class="bub mono" id="b1"><div id="b1bg"></div><span style="position:relative" id="b1t"></span></div>
+  </div>
+  <div class="scene" id="C" style="background:var(--sun)">
+    <div class="word" id="w1"></div>
+    <div class="abs" id="sub" style="color:var(--ink);font-size:78px;font-weight:700;letter-spacing:-.025em;line-height:1.16"></div>
+  </div>
+  <div class="scene" id="D">
+    <div class="side abs" id="dl" style="left:0;top:0;width:960px;height:1080px;background:var(--sky)"><h2>As you</h2><p class="mono">.ping&nbsp; .save&nbsp; .ytdl</p></div>
+    <div class="side abs" id="dr" style="left:960px;top:0;width:960px;height:1080px;color:var(--ink)"><h2>As a bot</h2><p class="mono">/start&nbsp; /ping&nbsp; /addbot</p></div>
+  </div>
+  <div class="scene" id="E" style="background:var(--ink)">
+    <div class="cmd mono" id="e1"></div>
+    <div class="bub" id="list"></div>
+    <div class="bub" id="four">4</div>
+    <div class="abs" id="film"></div>
+    <div class="blab" id="bl1" style="top:391px">1080p video</div>
+    <div class="blab" id="bl2" style="top:591px">Audio</div>
+  </div>
+  <div class="scene" id="F">
+    <div class="cmd mono" id="f1" style="color:var(--ink)"></div>
+    <div id="pages"></div>
+    <div class="abs" id="pdf" style="color:var(--ink)"><div class="n">Midnight<br>Chapter 1.pdf</div><div class="s">Every page, one file.</div></div>
+  </div>
+  <div class="scene" id="G" style="background:var(--sky)">
+    <canvas id="cf" width="1920" height="1080"></canvas>
+    <div class="cmd mono" id="g1"></div>
+    <div id="guess">Guess the word:</div><div id="tiles"></div><div id="win">you win</div>
+  </div>
+  <div class="scene" id="H" style="background:var(--ink)">
+    <div class="cmd mono" id="h1"></div><div class="cmd mono" id="h2" style="font-size:58px;top:116px"></div><div class="cmd mono" id="h3"></div>
+    <div class="abs" id="count">18 commands built in</div>
+    <div class="abs" id="wall"></div>
+    <div class="abs mono" id="gist"></div>
+    <div class="abs" id="say"><div id="say1">hello installed.</div></div>
+  </div>
+  <div class="scene" id="J" style="background:var(--sun)">
+    <div class="abs" id="qtxt"><h2></h2></div>
+    <div class="mono" id="stat"><span id="st1">Please scan the QR code<br>in your browser.</span><span id="st2">Success! Login complete.</span></div>
+    <div class="abs mono" id="term"></div>
+    <div class="word" id="w2"></div>
+    <div class="abs" id="url"><div class="a">Everything starts with a dot.</div><div class="b">github.com/darkdeathoriginal/Darkbot</div></div>
+  </div>
+  <canvas id="fx" width="1920" height="1080"></canvas>
+  <svg id="over" viewBox="0 0 1920 1080">
+    <path id="trail" fill="none" stroke="#ffce1f" stroke-linecap="round"/>
+    <g id="iris"></g>
+    <rect id="p2"/><rect id="p1"/>
+    <path id="tri" d="M-16-24 L28 0 L-16 24Z" fill="#0d0f14" stroke="#0d0f14" stroke-width="10" stroke-linejoin="round"/>
+    <text id="badge" text-anchor="middle" font-family="Archivo" font-weight="900" fill="#0d0f14">PDF</text>
+    <circle id="ring" fill="none" stroke="#ffce1f"/>
+  </svg>
+</div>
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<script src="node_modules/gsap/dist/CustomEase.min.js"></script>
+<script type="module" src="film.mjs"></script>
+</body>
+</html>
